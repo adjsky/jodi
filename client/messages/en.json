@@ -1,0 +1,399 @@
+{
+    "$schema": "https://inlang.com/schema/inlang-message-format",
+    "common": {
+        "app-title": "Jodi - Your Day, Organized",
+        "no": "No",
+        "yes": "Yes",
+        "got-it": "Got it",
+        "try-again": "Try again",
+        "terms": "Terms and Conditions",
+        "privacy-policy": "Privacy Policy",
+        "errors": {
+            "unexpected": "Unexpected error happened. Please try again.",
+            "internet": "No connection. Please try again.",
+            "unauthorized": "Please log in again.",
+            "permission": "You don't have permission to perform this action",
+            "too-many-requests": "Too many requests. Try again later.",
+            "email": "That email doesn't look quite right. Check for typos."
+        },
+        "network": {
+            "offline": "No internet connection.",
+            "online": "You are back online."
+        },
+        "intervals": {
+            "minutes": [
+                {
+                    "declarations": ["input a", "local amount = a: plural"],
+                    "selectors": ["amount"],
+                    "match": {
+                        "amount=one": "Minute",
+                        "amount=other": "Minutes"
+                    }
+                }
+            ],
+            "hours": [
+                {
+                    "declarations": ["input a", "local amount = a: plural"],
+                    "selectors": ["amount"],
+                    "match": {
+                        "amount=one": "Hour",
+                        "amount=other": "Hours"
+                    }
+                }
+            ],
+            "days": [
+                {
+                    "declarations": ["input a", "local amount = a: plural"],
+                    "selectors": ["amount"],
+                    "match": {
+                        "amount=one": "Day",
+                        "amount=other": "Days"
+                    }
+                }
+            ],
+            "weeks": [
+                {
+                    "declarations": ["input a", "local amount = a: plural"],
+                    "selectors": ["amount"],
+                    "match": {
+                        "amount=one": "Week",
+                        "amount=other": "Weeks"
+                    }
+                }
+            ],
+            "months": [
+                {
+                    "declarations": ["input a", "local amount = a: plural"],
+                    "selectors": ["amount"],
+                    "match": {
+                        "amount=one": "Month",
+                        "amount=other": "Months"
+                    }
+                }
+            ],
+            "years": [
+                {
+                    "declarations": ["input a", "local amount = a: plural"],
+                    "selectors": ["amount"],
+                    "match": {
+                        "amount=one": "Year",
+                        "amount=other": "Years"
+                    }
+                }
+            ]
+        }
+    },
+    "pwa-update": {
+        "title": "An update is ready to install.",
+        "action": "Install"
+    },
+    "login": {
+        "title": "Today's under control.",
+        "get-started": "Get started",
+        "log-in": "Log in",
+        "invite-info": {
+            "title": "Join with an invite link",
+            "description": {
+                "web": "Got an invite link from a friend? Tap it to get through!",
+                "native": "Tap the invite link, or copy it and tap this button again."
+            }
+        }
+    },
+    "login/email": {
+        "title": "Hello there!",
+        "placeholder": "Your email",
+        "continue": "Continue",
+        "continue-in": "Continue in {seconds}s"
+    },
+    "login/verify": {
+        "title": "Check your inbox",
+        "sent-to": "Code sent to",
+        "no-code": "Didn't get the code?",
+        "resend": "Resend code",
+        "resend-in": "Resend in {seconds}s",
+        "sent-code": "The code has been sent.",
+        "continue": "Let me in",
+        "continue-in": "Try again in {seconds}s",
+        "errors": {
+            "code": "Enter the 6-digit code."
+        }
+    },
+    "invite": {
+        "title": "Ready to make your day productive?",
+        "get-started": "Get started",
+        "get-started-in": "Get started in {seconds}s",
+        "has-account": "Already has an account? Log in",
+        "code-is-invalid": "This invitation is invalid or has expired. Ask your friend for a new link."
+    },
+    "invite/name": {
+        "title": "Let's get started!",
+        "placeholder": "Enter your name",
+        "continue": "Continue",
+        "continue-in": "Continue in {seconds}s"
+    },
+    "invite/verify": {
+        "title": "Check your inbox",
+        "sent-to": "Code sent to",
+        "no-code": "Didn't get the code?",
+        "resend": "Resend code",
+        "resend-in": "Resend in {seconds}s",
+        "sent-code": "The code has been sent.",
+        "continue": "Let me in",
+        "continue-in": "Try again in {seconds}s",
+        "errors": {
+            "code": "Enter the 6-digit code."
+        }
+    },
+    "home": {
+        "empty-day": "Woohoo! Your day is completely free. Enjoy the downtime or click + to plan something."
+    },
+    "calendar": {
+        "more": "{count} more"
+    },
+    "todos": {
+        "add": "Add task",
+        "title": "Tasks",
+        "ungrouped": "No group",
+        "no-todos": "Looks like you have nothing to do. Click + to add a task.",
+        "delete-ahtung": "Are you sure you want to delete this task?",
+        "no-title": "No title",
+        "category": {
+            "title": "Category",
+            "trigger": "+ Category",
+            "placeholder": "Search a category",
+            "add": "Create category",
+            "confirm-delete": "Are you sure you want to delete \"{category}\"?",
+            "no-categories": "No categories yet. Type in the search bar above to create your first category."
+        },
+        "time": {
+            "add": "Add time"
+        },
+        "reminder": {
+            "select-time": "Select a task time first."
+        },
+        "tooltips": {
+            "delete": "Delete",
+            "repeat": "Repeat",
+            "color": "Color",
+            "notification": "Notification",
+            "more": "More"
+        },
+        "placeholders": {
+            "title": {
+                "reply-later": "Reply to that message",
+                "important-email": "Write that very important email",
+                "laundry-chair": "Clear the clothes chair 🪑",
+                "drink-water": "Drink some water 💧",
+                "tiny-task": "Do one tiny thing",
+                "five-minute-task": "A five-minute task (supposedly)",
+                "scary-phone-call": "Make that phone call 📞",
+                "buy-groceries": "Buy some grown-up groceries",
+                "clean-desktop": "Sort out the desktop chaos",
+                "open-document": "At least open the document",
+                "deadline": "Save the deadline 🚨",
+                "laundry": "Do the laundry",
+                "take-vitamins": "Remember to take vitamins",
+                "water-plants": "Save the plants 🪴",
+                "change-sheets": "Change the bed sheets",
+                "book-appointment": "Book that overdue appointment",
+                "send-reminder": "Send another reminder",
+                "return-package": "Finally return that package 📦",
+                "clear-inbox": "Clear the inbox",
+                "update-password": "Update the password before it's too late",
+                "backup-files": "Back up the files",
+                "meal-prep": "Prepare some food for later",
+                "stretch": "Stretch my back 🧘",
+                "go-outside": "Go outside for a little while 🌿",
+                "declutter": "Sort through the pile of stuff",
+                "one-thing": "Get at least one thing done",
+                "stop-procrastinating": "Stop putting this off 🫠",
+                "remember-why": "Remember why I came here"
+            },
+            "description": "Add a few extra notes here..."
+        },
+        "recurrence-action": {
+            "delete-title": "Delete recurrable task?",
+            "edit-title": "Save recurrable task",
+            "this": "This task",
+            "following": "This and following tasks",
+            "all": "All tasks"
+        }
+    },
+    "events": {
+        "title": "Events",
+        "add": "Add event",
+        "no-events": "No events scheduled today.",
+        "time": "Time",
+        "delete-ahtung": "Are you sure you want to delete this event?",
+        "day-of": "Day {day}/{total}",
+        "tooltips": {
+            "delete": "Delete",
+            "repeat": "Repeat",
+            "color": "Color",
+            "notification": "Notification",
+            "more": "More"
+        },
+        "placeholders": {
+            "title": {
+                "second-date": "2nd date!!",
+                "games-night": "Games night",
+                "beach-day": "Beach day",
+                "hot-yoga": "Hot yoga 🧘‍♀️",
+                "karaoke": "Karaoke-eee",
+                "disco-night": "Disco night 🪩",
+                "spain-trip": "Trip to Spain ✈️",
+                "park-picnic": "Picnic at the park 🧺",
+                "cutting-bangs": "Cutting my own bangs",
+                "dentist": "Dentist (again... fml)",
+                "self-care-sunday": "✨ Self-care Sunday ✨",
+                "leg-day": "Leg day 💀",
+                "croissant-mission": "Emergency croissant mission 🥐",
+                "important-nap": "Very important afternoon nap",
+                "coffee-emergency": "Emergency coffee meeting",
+                "cancel-plans": "Cancel plans and breathe",
+                "sunset-chasing": "Chasing the sunset 🌅",
+                "survive-monday": "Survive Monday"
+            },
+            "description": "Add a few extra notes here..."
+        },
+        "recurrence-action": {
+            "delete-title": "Delete recurrable event?",
+            "edit-title": "Save recurrable event",
+            "this": "This event",
+            "following": "This and following events",
+            "all": "All events"
+        }
+    },
+    "reminders": {
+        "hour": [
+            {
+                "declarations": ["input h", "local hours = h: plural"],
+                "selectors": ["hours"],
+                "match": {
+                    "hours=one": "{h} hour",
+                    "hours=other": "{h} hours"
+                }
+            }
+        ],
+        "day": [
+            {
+                "declarations": ["input d", "local days = d: plural"],
+                "selectors": ["days"],
+                "match": {
+                    "days=one": "{d} day",
+                    "days=other": "{d} days"
+                }
+            }
+        ],
+        "custom": {
+            "title": "Remind before",
+            "trigger": "Other",
+            "as-push": "As notification",
+            "as-email": "As email",
+            "apply": "Apply"
+        },
+        "not-supported-in-web": "Reminders are only available in the mobile app."
+    },
+    "reschedule": {
+        "tomorrow": "Tomorrow",
+        "next-week": "Next week",
+        "next-month": "Next month"
+    },
+    "recurrence": {
+        "never": "Never",
+        "day": "Each day",
+        "week": "Each week",
+        "month": "Each month",
+        "year": "Each year",
+        "custom": {
+            "title": "Repeat",
+            "trigger": "Other",
+            "apply": "Apply",
+            "select-frequency": "Repeat once every",
+            "select-weekdays": "Select weekdays",
+            "select-when-to-end": "Select when to end",
+            "never": "Never",
+            "end-after-times": [
+                {
+                    "declarations": ["input t", "local times = t: plural"],
+                    "selectors": ["times"],
+                    "match": {
+                        "times=one": "After {#input}{/input} time",
+                        "times=other": "After {#input}{/input} times"
+                    }
+                }
+            ]
+        }
+    },
+    "current-user": {
+        "settings": "Settings",
+        "log-out": "Log out",
+        "account": {
+            "title": "Account",
+            "email": "Email",
+            "name": "Name",
+            "friends": "Friends",
+            "invitations": "Invitations"
+        },
+        "preferences": {
+            "title": "Preferences",
+            "language": "Language",
+            "week-start": "Week start on",
+            "notifications": "Notifications",
+            "errors": {
+                "update": "Couldn't save your choice. Please try again."
+            }
+        },
+        "name": {
+            "save": "Save",
+            "errors": {
+                "name": "Enter your name."
+            }
+        },
+        "invitations": {
+            "invitation": "Invitation",
+            "no-invitations": "Looks like you have nothing here. Let's add someone.",
+            "waiting": "Waiting...",
+            "share": "Share the invitation link",
+            "invite": "Invite",
+            "delete": "Delete",
+            "delete-ahtung": "Are you sure you want to delete this invitation?",
+            "add": "Add",
+            "errors": {
+                "list": "Couldn't load your list of invitations.",
+                "not-found": "Looks like this invitation has wandered off. It may have already been accepted or removed.",
+                "delete": "Couldn't delete the invitation. Please try again."
+            }
+        },
+        "friends": {
+            "no-friends": "You have no friends. What a shame.",
+            "add": "Add",
+            "errors": {
+                "list": "Couldn't load your list of friends."
+            }
+        },
+        "week-start": {
+            "monday": "Monday",
+            "sunday": "Sunday"
+        },
+        "notifications": {
+            "push": "Push",
+            "mail": "Mail",
+            "allow": "Allow push notifications"
+        }
+    },
+    "time-picker": {
+        "title": "Select time",
+        "ok": "OK",
+        "cancel": "Cancel",
+        "to": "to",
+        "invalid-time-range": "Invalid time range"
+    },
+    "notification": {
+        "permission-denied": "Allow notifications for this site in your browser settings.",
+        "no-permission": {
+            "title": "Уведомления отключены.",
+            "action": "Включить"
+        }
+    }
+}

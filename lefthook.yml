@@ -1,25 +1,54 @@
 pre-commit:
   parallel: true
+
   jobs:
-    - run: "composer run format {staged_files}"
-      glob: "*.php"
-      stage_fixed: true
-    - run: "npm run lint {staged_files} -- --fix"
-      glob: "*.{js,ts,svelte}"
-      stage_fixed: true
-    - run: "npm run format {staged_files} -- --write"
-      glob: "*.{json,js,ts,svelte}"
-      stage_fixed: true
+    - name: "api"
+      root: "api/"
+      group:
+        piped: true
+        jobs:
+          - run: "composer run lint -- --fix {staged_files}"
+            glob: "*.php"
+            stage_fixed: true
+          - run: "composer run format -- {staged_files}"
+            glob: "*.php"
+            stage_fixed: true
+
+    - name: "client"
+      root: "client/"
+      group:
+        piped: true
+        jobs:
+          - run: "npm run lint -- --fix {staged_files}"
+            glob: "*.{js,ts,svelte}"
+            stage_fixed: true
+          - run: "npm run format -- {staged_files}"
+            glob: "*.{json,js,ts,svelte}"
+            stage_fixed: true
 
 pre-push:
   parallel: true
+
   jobs:
-    - run: "composer run check"
-      glob: "*.php"
-    - run: "npm run check -- --fail-on-warnings"
-      glob: "*.{js,ts,svelte}"
-    - run: "composer test --parallel"
-    - run: "npm test run"
+    - name: "api"
+      root: "api/"
+      group:
+        parallel: true
+        jobs:
+          - run: "composer run lint"
+            glob: "*.php"
+          - run: "composer test"
+
+    - name: "client"
+      root: "client/"
+      group:
+        parallel: true
+        jobs:
+          - run: "npm run lint -- --max-warnings=0 {push_files}"
+            glob: "*.{js,ts,svelte}"
+          - run: "npm run check -- --fail-on-warnings"
+            glob: "*.{js,ts,svelte}"
+          - run: "npm test run"
 
 commit-msg:
   jobs:

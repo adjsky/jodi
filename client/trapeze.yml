@@ -1,0 +1,24 @@
+vars:
+  APP_ID:
+  APP_NAME:
+  APP_URL_SCHEME:
+  APP_URL_HOSTNAME:
+  BUILD_NUMBER:
+
+platforms:
+  android:
+    versionCode: $BUILD_NUMBER
+    appName: $APP_NAME
+    packageName: $APP_ID
+    manifest:
+      - file: AndroidManifest.xml
+        delete: /manifest/application/activity[@android:name=".MainActivity"]/intent-filter[@android:autoVerify="true" and data[@android:pathPrefix="/invite/"]]
+      - file: AndroidManifest.xml
+        target: /manifest/application/activity[@android:name=".MainActivity" and "$APP_URL_SCHEME" != "" and "$APP_URL_HOSTNAME" != ""]
+        inject: |
+          <intent-filter android:autoVerify="true">
+              <action android:name="android.intent.action.VIEW" />
+              <category android:name="android.intent.category.DEFAULT" />
+              <category android:name="android.intent.category.BROWSABLE" />
+              <data android:scheme="$APP_URL_SCHEME" android:host="$APP_URL_HOSTNAME" android:pathPrefix="/invite/" />
+          </intent-filter>
