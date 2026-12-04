@@ -1,0 +1,8 @@
+[diagnostics]
+possibly-empty-mismatches = true
+partial-union-members = true
+magic-properties = true
+extra-arguments = true
+
+[[diagnostics.ignore]]
+path = "vendor/**"
