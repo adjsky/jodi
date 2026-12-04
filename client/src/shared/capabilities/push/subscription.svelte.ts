@@ -69,7 +69,7 @@ export class Subscription {
 
     async #get_token() {
         const { token } = await FirebaseMessaging.getToken({
-            vapidKey: app_config.firebase.vapidKey
+            vapidKey: app_config.firebase?.vapidKey
         });
 
         return token;

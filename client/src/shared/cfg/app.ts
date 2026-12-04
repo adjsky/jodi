@@ -9,14 +9,19 @@ import {
 } from "$app/env/public";
 import z from "zod";
 
+import { PLATFORM } from "./capacitor.ts";
+
 const AppConfigSchema = z.object({
     url: z.url(),
     env: z.enum(["local", "production"]),
     debug: z.boolean(),
-    firebase: z.object({
-        config: FirebaseConfigSchema,
-        vapidKey: z.string()
-    })
+    firebase:
+        PLATFORM === "web"
+            ? z.object({
+                  config: FirebaseConfigSchema,
+                  vapidKey: z.string()
+              })
+            : z.undefined()
 });
 
 function parse_config(input: unknown) {
@@ -36,9 +41,12 @@ export const app_config = parse_config(
         url: `${APP_URL_SCHEME}://${APP_URL_HOSTNAME}`,
         env: APP_ENV,
         debug: APP_DEBUG,
-        firebase: {
-            config: FIREBASE_WEB_CONFIG,
-            vapidKey: FIREBASE_VAPID_KEY
-        }
+        firebase:
+            PLATFORM === "web"
+                ? {
+                      config: FIREBASE_WEB_CONFIG,
+                      vapidKey: FIREBASE_VAPID_KEY
+                  }
+                : undefined
     }
 );

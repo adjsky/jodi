@@ -16,7 +16,7 @@ import type { PermissionState } from "@capacitor/core";
 let permission: PermissionState | null = $state(null);
 
 async function init(): Promise<void> {
-    if (PLATFORM === "web") {
+    if (PLATFORM === "web" && app_config.firebase) {
         initializeApp(app_config.firebase.config);
     }
 
