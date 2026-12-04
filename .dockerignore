@@ -25,6 +25,7 @@
 **/storage/framework/sessions/*
 **/storage/framework/testing/*
 **/storage/framework/views/*
+!**/storage/**/.gitignore
 **/tests/
 **/vendor/
 !**/resources/views/vendor/

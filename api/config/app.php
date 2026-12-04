@@ -65,7 +65,7 @@ return [
      |
      */
 
-    'url' => env('APP_URL_SCHEME').'://'.env('APP_URL_HOSTNAME'),
+    'url' => env('APP_URL_SCHEME', 'http').'://'.env('APP_URL_HOSTNAME', 'localhost:8000'),
 
     /*
      |--------------------------------------------------------------------------

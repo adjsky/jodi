@@ -65,6 +65,7 @@
 
           JAVA_HOME = pkgs.jdk21.home;
           ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
+          ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
         };
       }
     );
