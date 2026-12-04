@@ -23,11 +23,13 @@
           };
         };
 
+        androidBuildToolsVersion = "35.0.0";
+
         androidSdk =
           (pkgs.androidenv.composeAndroidPackages {
             toolsVersion = null;
             platformVersions = [ "36" ];
-            buildToolsVersions = [ "35.0.0" ];
+            buildToolsVersions = [ androidBuildToolsVersion ];
             includeSources = true;
             includeEmulator = true;
             includeSystemImages = true;
@@ -53,11 +55,12 @@
 
           shellHook = ''
             export COREPACK_SHIMS="$PWD/.corepack/bin"
+            export ANDROID_BUILD_TOOLS="$ANDROID_HOME/build-tools/${androidBuildToolsVersion}"
 
             mkdir -p "$COREPACK_SHIMS"
             corepack enable npm --install-directory "$COREPACK_SHIMS"
 
-            export PATH="$COREPACK_SHIMS:$PATH"
+            export PATH="$COREPACK_SHIMS:$ANDROID_BUILD_TOOLS:$PATH"
           '';
 
           JAVA_HOME = pkgs.jdk21.home;

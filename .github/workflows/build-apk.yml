@@ -1,0 +1,78 @@
+name: Build release APK
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+env:
+  APK_NAME: jodi-${{ github.event.release.tag_name }}.apk
+  BUILD_NUMBER: ${{ github.run_number }}
+  BUILD_PLATFORM: android
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_ID: ${{ vars.APP_ID }}
+  APP_NAME: ${{ vars.APP_NAME }}
+  APP_URL_SCHEME: ${{ vars.APP_URL_SCHEME }}
+  APP_URL_HOSTNAME: ${{ vars.APP_URL_HOSTNAME }}
+  FIREBASE_WEB_CONFIG: ${{ vars.FIREBASE_WEB_CONFIG }}
+  FIREBASE_VAPID_KEY: ${{ vars.FIREBASE_VAPID_KEY }}
+  GOOGLE_SERVICES_JSON: ${{ vars.GOOGLE_SERVICES_JSON }}
+  ANDROID_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        shell: nix develop --command bash -euo pipefail {0}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure Firebase
+        run: printf '%s' "$GOOGLE_SERVICES_JSON" > client/android/app/google-services.json
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          composer install --working-dir=api --optimize-autoloader --no-dev --no-scripts
+
+      - name: Build web assets
+        run: npm run build --workspace=client
+
+      - name: Sync Android project
+        working-directory: client
+        run: npx cap sync android
+
+      - name: Build and sign APK
+        working-directory: client
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/jodi-release.keystore"
+          npx cap build android \
+            --androidreleasetype APK \
+            --signing-type apksigner \
+            --keystorepath "$RUNNER_TEMP/jodi-release.keystore" \
+            --keystorepass "$ANDROID_KEYSTORE_PASSWORD" \
+            --keystorealias "$ANDROID_KEY_ALIAS" \
+            --keystorealiaspass "$ANDROID_KEY_PASSWORD"
+          mv android/app/build/outputs/apk/release/app-release-signed.apk "$GITHUB_WORKSPACE/$APK_NAME"
+
+      - name: Attach APK to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" "$APK_NAME" --repo "$GITHUB_REPOSITORY" --clobber
