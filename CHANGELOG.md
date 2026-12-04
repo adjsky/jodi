@@ -1,5 +1,18 @@
 # Releases
 
+## 0.25.0 (2026-12-04)
+
+### Feat
+
+- sveltekit rewrite (#154)
+
+### Fix
+
+- optional web firebase config
+- scroll todo/event list
+- upd max_line_length
+- crowdin paths
+
 ## 0.24.0 (2026-08-12)
 
 ### Feat
