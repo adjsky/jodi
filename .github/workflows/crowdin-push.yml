@@ -5,8 +5,8 @@ on:
   push:
     branches: [master]
     paths:
-      - "lang/**"
-      - "resources/messages/**"
+      - "api/lang/**"
+      - "client/messages/**"
 
 jobs:
   push-to-crowdin:
