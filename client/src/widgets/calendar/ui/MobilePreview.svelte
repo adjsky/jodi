@@ -6,14 +6,11 @@
     import { getLocale } from "#paraglide/runtime.js";
     import { Overlay } from "#shared/capabilities/overlay/mod.svelte.ts";
     import { TIMEZONE } from "#shared/cfg/constants.ts";
+    import { tw } from "#shared/lib/styles/tw.ts";
 
-    import type { Snippet } from "svelte";
+    import type { SvelteHTMLElements } from "svelte/elements";
 
-    type Props = {
-        children: Snippet;
-    };
-
-    const { children }: Props = $props();
+    const { children, ...props }: SvelteHTMLElements["header"] = $props();
 
     const session = SessionCache.retain();
     const user = $derived(session.current.user);
@@ -21,7 +18,10 @@
     let cursor = $derived(SelectedDate.current);
 </script>
 
-<header class="flex items-center justify-between bg-cream-50 px-4 pt-2">
+<header
+    {...props}
+    class={tw("flex items-center justify-between bg-cream-50 px-4 pt-2", props.class)}
+>
     <button class="-ms-2 p-2.5" onclick={() => Overlay.open("calendar")}>
         <CalendarIcon class="text-3xl" />
     </button>
@@ -43,7 +43,7 @@
             }).format(SelectedDate.current.toDate(TIMEZONE))}
         </span>
     </button>
-    {@render children()}
+    {@render children?.()}
 </header>
 
 <WeekCarousel
