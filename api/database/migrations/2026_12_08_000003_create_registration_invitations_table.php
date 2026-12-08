@@ -6,8 +6,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -18,10 +17,8 @@ return new class extends Migration
             $table->foreignId('inviter_user_id')->constrained('users');
             $table->string('email')->unique();
             $table->string('code')->unique();
-            $table->datetime('expires_at');
-            $table->foreignId('registered_user_id')->nullable()->constrained('users');
-            $table->datetime('registered_at')->nullable();
-            $table->timestamps();
+            $table->timestampTz('expires_at');
+            $table->timestampsTz();
         });
     }
 

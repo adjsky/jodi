@@ -13,18 +13,23 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('events', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->index()->constrained();
+            $table->uuid('id')->primary();
+            $table->foreignId('user_id')->constrained();
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('location')->nullable();
-            $table->foreignId('recurrence_id')->nullable()->constrained();
             $table->string('color')->nullable();
-            $table->datetime('starts_at')->index();
-            $table->datetime('ends_at');
-            $table->datetime('notify_at')->index();
-            $table->string('notify_status')->index();
-            $table->timestamps();
+            $table->text('rrule')->nullable();
+            $table->boolean('recurring');
+            $table->bigInteger('starts_at');
+            $table->bigInteger('ends_at');
+            $table->string('notify_before');
+            $table->string('timezone');
+
+            $table->bigInteger('created_at');
+            $table->bigInteger('updated_at');
+
+            $table->index(['user_id', 'updated_at']);
         });
     }
 

@@ -6,8 +6,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -16,7 +15,8 @@ return new class extends Migration
         Schema::create('registration_challenges', function (Blueprint $table) {
             $table->ulid('id')->primary();
 
-            $table->foreignId('registration_invitation_id')
+            $table
+                ->foreignId('registration_invitation_id')
                 ->nullable()
                 ->constrained()
                 ->cascadeOnDelete();
@@ -24,9 +24,9 @@ return new class extends Migration
             $table->string('email');
             $table->string('code_hash');
             $table->text('data');
-            $table->timestamp('expires_at');
+            $table->timestampTz('expires_at');
 
-            $table->timestamps();
+            $table->timestampsTz();
 
             $table->unique('registration_invitation_id');
             $table->unique('email');

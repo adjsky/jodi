@@ -13,20 +13,24 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('todos', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->index()->constrained();
+            $table->uuid('id')->primary();
+            $table->foreignId('user_id')->constrained();
             $table->string('title');
             $table->text('description')->nullable();
-            $table->foreignId('category_id')->nullable()->index()->constrained()->nullOnDelete();
-            $table->integer('position');
-            $table->dateTime('scheduled_at')->index();
-            $table->boolean('has_time')->default(false);
-            $table->foreignId('recurrence_id')->nullable()->constrained();
+            $table->uuid('category_id')->nullable();
             $table->string('color')->nullable();
-            $table->datetime('completed_at')->nullable();
-            $table->datetime('notify_at')->nullable();
-            $table->string('notify_status')->nullable()->index();
-            $table->timestamps();
+            $table->text('rrule')->nullable();
+            $table->boolean('recurring');
+            $table->bigInteger('scheduled_at');
+            $table->boolean('has_time');
+            $table->bigInteger('completed_at')->nullable();
+            $table->string('notify_before');
+            $table->string('timezone');
+
+            $table->bigInteger('created_at');
+            $table->bigInteger('updated_at');
+
+            $table->index(['user_id', 'updated_at']);
         });
     }
 

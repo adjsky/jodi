@@ -6,18 +6,17 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
     public function up(): void
     {
-        Schema::create('event_attendees', function (Blueprint $table) {
+        Schema::create('user_friends', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('event_id')->index()->constrained();
-            $table->foreignId('user_id')->index()->constrained();
-            $table->timestamps();
+            $table->foreignId('user_id')->index()->constrained('users');
+            $table->foreignId('friend_id')->index()->constrained('users');
+            $table->timestampsTz();
         });
     }
 
@@ -26,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('event_attendees');
+        Schema::dropIfExists('user_friends');
     }
 };

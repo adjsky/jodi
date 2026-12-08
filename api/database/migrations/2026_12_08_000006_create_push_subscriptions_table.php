@@ -6,22 +6,19 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('push_subscriptions', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->foreignId('user_id')->constrained('users');
-            $table->text('fcm_token');
+            $table->text('fcm_token')->unique();
             $table->string('platform');
             $table->string('device_id');
-            $table->timestamps();
+            $table->timestampsTz();
 
             $table->unique(['user_id', 'device_id']);
         });
@@ -29,10 +26,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('push_subscriptions');
     }
