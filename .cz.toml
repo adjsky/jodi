@@ -1,5 +1,5 @@
 [tool.commitizen]
-version = "0.26.0"
+version = "0.26.1"
 version_scheme = "semver2"
 version_files = ["client/package.json:version", "api/composer.json:version"]
 
