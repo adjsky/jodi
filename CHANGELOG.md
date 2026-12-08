@@ -1,5 +1,11 @@
 # Releases
 
+## 0.26.2 (2026-12-08)
+
+### Fix
+
+- corepack in dockerfile
+
 ## 0.26.1 (2026-12-08)
 
 ### Fix
