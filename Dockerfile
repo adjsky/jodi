@@ -12,7 +12,8 @@ RUN install-php-extensions \
     bcmath \
     intl \
     zip \
-    gd
+    gd \
+    pdo_pgsql
 
 RUN apk add --no-cache multirun
 

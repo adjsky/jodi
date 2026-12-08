@@ -55,6 +55,10 @@ class SetupCommand extends JodiCommand
 
     protected function setupDatabase(): bool
     {
+        if (config('database.default') !== 'sqlite') {
+            return true;
+        }
+
         $dbpath = config('database.connections.sqlite.database');
 
         if (File::exists($dbpath) && ! $this->option('recreate')) {
