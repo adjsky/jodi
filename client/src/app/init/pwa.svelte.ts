@@ -19,12 +19,17 @@ export function init(): void {
             }
         }
     });
+
     const need_refresh = fromStore(needRefresh);
 
+    let update_toast_shown = false;
+
     $effect(() => {
-        if (!need_refresh.current) {
+        if (!need_refresh.current || update_toast_shown) {
             return;
         }
+
+        update_toast_shown = true;
 
         toaster.info(m["pwa-update.title"](), {
             duration: Infinity,
