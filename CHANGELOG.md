@@ -1,5 +1,11 @@
 # Releases
 
+## 0.26.0 (2026-12-08)
+
+### Feat
+
+- initial pg support
+
 ## 0.25.1 (2026-12-04)
 
 ### Fix
