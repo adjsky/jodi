@@ -37,7 +37,7 @@ function parse_config(input: unknown) {
 }
 
 export const app_config = parse_config(
-    window.__JODI_APP_CONFIG__ ?? {
+    globalThis.window?.__JODI_APP_CONFIG__ ?? {
         url: `${APP_URL_SCHEME}://${APP_URL_HOSTNAME}`,
         env: APP_ENV,
         debug: APP_DEBUG,
