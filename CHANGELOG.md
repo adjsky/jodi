@@ -1,5 +1,12 @@
 # Releases
 
+## 0.26.3 (2026-12-09)
+
+### Fix
+
+- track pwa update toast
+- overhaul migrations & use timestamptz
+
 ## 0.26.2 (2026-12-08)
 
 ### Fix
