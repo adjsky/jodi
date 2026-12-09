@@ -1,7 +1,7 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
     "name": "jodi/api",
-    "version": "0.26.4",
+    "version": "0.26.5",
     "private": true,
     "type": "project",
     "require": {

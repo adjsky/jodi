@@ -1,5 +1,11 @@
 # Releases
 
+## 0.26.5 (2026-12-09)
+
+### Fix
+
+- correct api url in mobile
+
 ## 0.26.4 (2026-12-09)
 
 ### Fix
