@@ -117,7 +117,8 @@ export default defineConfig({
         proxy: {
             "/.well-known/assetlinks.json": "http://jodi.localhost:8000",
             "/api": "http://jodi.localhost:8000",
-            "/firebase-messaging-sw.js": "http://jodi.localhost:8000"
+            "/firebase-messaging-sw.js": "http://jodi.localhost:8000",
+            "/health": "http://jodi.localhost:8000"
         }
     }
 });
